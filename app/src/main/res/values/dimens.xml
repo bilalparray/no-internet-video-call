@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+
+    <dimen name="local_preview_width">88dp</dimen>
+    <dimen name="local_preview_height">124dp</dimen>
+
+    <dimen name="control_button_size">48dp</dimen>
+    <dimen name="control_button_icon">22dp</dimen>
+    <dimen name="control_button_padding">12dp</dimen>
+    <dimen name="answer_button_size">58dp</dimen>
+    <dimen name="answer_button_padding">15dp</dimen>
+
+    <dimen name="card_corner">20dp</dimen>
+    <dimen name="avatar_size">96dp</dimen>
+</resources>

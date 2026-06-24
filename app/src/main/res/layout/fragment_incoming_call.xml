@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_call_gradient">
+
+    <TextView
+        android:id="@+id/incomingLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="96dp"
+        android:text="@string/incoming_call"
+        android:textColor="@color/md_on_surface_variant"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <FrameLayout
+        android:id="@+id/avatarContainer"
+        android:layout_width="@dimen/avatar_size"
+        android:layout_height="@dimen/avatar_size"
+        android:layout_marginTop="@dimen/spacing_xl"
+        android:background="@drawable/bg_avatar_circle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/incomingLabel">
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_device" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/callerName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:textColor="@color/md_on_surface"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/avatarContainer"
+        tools:text="Galaxy S24" />
+
+    <TextView
+        android:id="@+id/encryptedHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:background="@drawable/bg_encrypted_badge"
+        android:drawablePadding="6dp"
+        android:gravity="center_vertical"
+        android:text="@string/encrypted_badge"
+        android:textColor="@color/encrypted_badge"
+        android:textSize="12sp"
+        app:drawableStartCompat="@drawable/ic_lock"
+        app:drawableTint="@color/encrypted_badge"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/callerName" />
+
+    <!-- Reject -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/rejectButton"
+        android:layout_width="@dimen/answer_button_size"
+        android:layout_height="@dimen/answer_button_size"
+        android:layout_marginStart="48dp"
+        android:layout_marginBottom="72dp"
+        android:insetLeft="0dp"
+        android:insetTop="0dp"
+        android:insetRight="0dp"
+        android:insetBottom="0dp"
+        app:backgroundTint="@color/reject_red"
+        app:cornerRadius="36dp"
+        app:icon="@drawable/ic_call_end"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="32dp"
+        app:iconTint="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Accept -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/acceptButton"
+        android:layout_width="@dimen/answer_button_size"
+        android:layout_height="@dimen/answer_button_size"
+        android:layout_marginEnd="48dp"
+        android:layout_marginBottom="72dp"
+        android:insetLeft="0dp"
+        android:insetTop="0dp"
+        android:insetRight="0dp"
+        android:insetBottom="0dp"
+        app:backgroundTint="@color/accept_green"
+        app:cornerRadius="36dp"
+        app:icon="@drawable/ic_videocam"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="32dp"
+        app:iconTint="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_md"
+        android:text="@string/reject"
+        android:textColor="@color/md_on_surface_variant"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toTopOf="@id/rejectButton"
+        app:layout_constraintEnd_toEndOf="@id/rejectButton"
+        app:layout_constraintStart_toStartOf="@id/rejectButton" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_md"
+        android:text="@string/accept"
+        android:textColor="@color/md_on_surface_variant"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toTopOf="@id/acceptButton"
+        app:layout_constraintEnd_toEndOf="@id/acceptButton"
+        app:layout_constraintStart_toStartOf="@id/acceptButton" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,93 @@
+<resources>
+    <string name="app_name">Offline Video Call</string>
+    <!-- Splash -->
+    <string name="app_tagline">Secure offline video calls</string>
+    <string name="initializing">Initializing…</string>
+
+    <!-- Permissions -->
+    <string name="permissions_title">Permissions required</string>
+    <string name="permissions_rationale">Offline Video Call needs camera, microphone and nearby-device access to discover peers and place encrypted calls over Wi-Fi Direct. No data ever leaves your device unencrypted.</string>
+    <string name="grant_permissions">Grant permissions</string>
+    <string name="open_settings">Open settings</string>
+    <string name="permissions_denied">Some permissions were denied. The app cannot function without them.</string>
+
+    <!-- Home -->
+    <string name="nearby_devices">Nearby devices</string>
+    <string name="refresh">Refresh</string>
+    <string name="searching">Searching for nearby devices…</string>
+    <string name="no_devices_found">No devices found yet. Make sure the other device has the app open and Wi-Fi on.</string>
+    <string name="status_idle">Idle</string>
+    <string name="status_searching">Searching…</string>
+    <string name="status_device_found">Devices found</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_failed">Connection failed</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="call">Call</string>
+    <string name="device_available">Available</string>
+    <string name="device_connected">Connected</string>
+    <string name="device_invited">Invited</string>
+    <string name="device_unavailable">Unavailable</string>
+    <string name="signal_strength">Signal: %1$d%%</string>
+
+    <!-- Outgoing -->
+    <string name="calling">Calling…</string>
+    <string name="ringing">Ringing…</string>
+    <string name="cancel_call">Cancel</string>
+
+    <!-- Incoming -->
+    <string name="incoming_call">Incoming video call</string>
+    <string name="accept">Accept</string>
+    <string name="reject">Reject</string>
+
+    <!-- In-call -->
+    <string name="end_call">End call</string>
+    <string name="mute">Mute</string>
+    <string name="unmute">Unmute</string>
+    <string name="camera_off">Camera off</string>
+    <string name="camera_on">Camera on</string>
+    <string name="switch_camera">Switch camera</string>
+    <string name="speaker">Speaker</string>
+    <string name="encrypted_badge">End-to-end encrypted</string>
+    <string name="not_encrypted">Not encrypted</string>
+    <string name="quality_excellent">Excellent</string>
+    <string name="quality_good">Good</string>
+    <string name="quality_fair">Fair</string>
+    <string name="quality_poor">Poor</string>
+    <string name="quality_unknown">—</string>
+    <string name="show_fingerprint">Verify session</string>
+    <string name="session_fingerprint">Session fingerprint</string>
+    <string name="fingerprint_explainer">Compare this code (or QR) with the other device. If they match, the call is secure against eavesdropping.</string>
+    <string name="close">Close</string>
+
+    <!-- Errors -->
+    <string name="error_device_out_of_range">Device is out of range</string>
+    <string name="error_connection_lost">Connection lost</string>
+    <string name="error_call_rejected">Call was rejected</string>
+    <string name="error_camera">Camera failure</string>
+    <string name="error_microphone">Microphone failure</string>
+    <string name="error_encryption">Encryption failure</string>
+    <string name="error_webrtc">Media engine failure</string>
+    <string name="error_no_answer">No answer</string>
+    <string name="call_ended">Call ended</string>
+
+    <!-- Notification -->
+    <string name="call_notification_channel_name">Ongoing calls</string>
+    <string name="call_notification_channel_desc">Shows a notification while a call is active.</string>
+    <string name="ongoing_call">Ongoing encrypted call</string>
+    <string name="tap_to_return">Tap to return to the call</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_app_logo">App logo</string>
+    <string name="cd_local_preview">Your camera preview</string>
+    <string name="cd_remote_video">Remote video</string>
+
+    <!-- Terms and Privacy -->
+    <string name="terms_and_conditions">Terms and Conditions</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="i_accept">I Accept</string>
+    <string name="terms_content">By using this app, you agree to comply with our Terms and Conditions and Privacy Policy available at qayham.com/products.</string>
+    <string name="terms_accepted">terms_accepted</string>
+</resources>

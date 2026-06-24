@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Backups are disabled at the application level (allowBackup="false") because the app holds
+   only ephemeral, in-memory key material that must never be persisted or extracted.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="file" path="." />
+</full-backup-content>

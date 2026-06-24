@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/callRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/call_background">
+
+    <!-- Remote video, full screen -->
+    <org.webrtc.SurfaceViewRenderer
+        android:id="@+id/remoteRenderer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/cd_remote_video"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Local floating preview -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/localPreviewCard"
+        android:layout_width="@dimen/local_preview_width"
+        android:layout_height="@dimen/local_preview_height"
+        android:layout_margin="@dimen/spacing_md"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <org.webrtc.SurfaceViewRenderer
+            android:id="@+id/localRenderer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/cd_local_preview" />
+    </androidx.cardview.widget.CardView>
+
+    <!-- Top info scrim -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_top_scrim"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/spacing_md"
+        android:paddingTop="40dp"
+        android:paddingBottom="@dimen/spacing_md"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/remoteNameText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Pixel 8 Pro" />
+
+        <TextView
+            android:id="@+id/callDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#DDFFFFFF"
+            android:textSize="14sp"
+            tools:text="00:42" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/encryptedBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:background="@drawable/bg_encrypted_badge"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:text="@string/encrypted_badge"
+                android:textColor="@color/encrypted_badge"
+                android:textSize="11sp"
+                app:drawableStartCompat="@drawable/ic_lock"
+                app:drawableTint="@color/encrypted_badge" />
+
+            <TextView
+                android:id="@+id/qualityChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:background="@drawable/bg_info_chip"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                tools:text="Excellent" />
+
+            <TextView
+                android:id="@+id/resolutionChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_info_chip"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                tools:text="1280x720 · 30fps" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Verify session button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/verifyButton"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/show_fingerprint"
+        android:textColor="@color/white"
+        app:icon="@drawable/ic_lock"
+        app:iconTint="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar" />
+
+    <!-- Bottom controls -->
+    <LinearLayout
+        android:id="@+id/controlsBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_scrim"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_md"
+        android:paddingTop="@dimen/spacing_lg"
+        android:paddingBottom="40dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageButton
+            android:id="@+id/muteButton"
+            android:layout_width="@dimen/control_button_size"
+            android:layout_height="@dimen/control_button_size"
+            android:layout_marginHorizontal="@dimen/spacing_xs"
+            android:background="@drawable/bg_circle_control"
+            android:contentDescription="@string/mute"
+            android:padding="@dimen/control_button_padding"
+            android:src="@drawable/ic_mic"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/cameraButton"
+            android:layout_width="@dimen/control_button_size"
+            android:layout_height="@dimen/control_button_size"
+            android:layout_marginHorizontal="@dimen/spacing_xs"
+            android:background="@drawable/bg_circle_control"
+            android:contentDescription="@string/camera_off"
+            android:padding="@dimen/control_button_padding"
+            android:src="@drawable/ic_videocam"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/endCallButton"
+            android:layout_width="@dimen/answer_button_size"
+            android:layout_height="@dimen/answer_button_size"
+            android:layout_marginHorizontal="@dimen/spacing_sm"
+            android:background="@drawable/bg_circle_reject"
+            android:contentDescription="@string/end_call"
+            android:padding="@dimen/answer_button_padding"
+            android:src="@drawable/ic_call_end"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/switchCameraButton"
+            android:layout_width="@dimen/control_button_size"
+            android:layout_height="@dimen/control_button_size"
+            android:layout_marginHorizontal="@dimen/spacing_xs"
+            android:background="@drawable/bg_circle_control"
+            android:contentDescription="@string/switch_camera"
+            android:padding="@dimen/control_button_padding"
+            android:src="@drawable/ic_switch_camera"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/speakerButton"
+            android:layout_width="@dimen/control_button_size"
+            android:layout_height="@dimen/control_button_size"
+            android:layout_marginHorizontal="@dimen/spacing_xs"
+            android:background="@drawable/bg_circle_control_active"
+            android:contentDescription="@string/speaker"
+            android:padding="@dimen/control_button_padding"
+            android:src="@drawable/ic_speaker"
+            app:tint="@color/black" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
